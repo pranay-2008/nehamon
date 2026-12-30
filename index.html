@@ -1,0 +1,1334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday | A Special Friendship</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #e52940;
+  --silver: #c7cbd3;
+  --dark: #03050a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+#website {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #03050a;
+}
+
+/* ==============================
+   SCREEN BACKGROUNDS
+============================== */
+
+.screen {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 76px 22px 72px;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.035);
+
+  transition:
+    opacity .7s ease,
+    transform .9s ease,
+    visibility .7s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.90),
+      rgba(0,0,0,.52),
+      rgba(0,0,0,.88)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0,0,0,.85),
+      transparent 75%
+    );
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+.screen > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Porsche night backgrounds */
+
+.s1 {
+  background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s2 {
+  background-image: url("https://images.unsplash.com/photo-1611859266238-4b98091d9d9b?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s3 {
+  background-image: url("https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s4 {
+  background-image: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s5 {
+  background-image: url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s6 {
+  background-image: url("https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s7 {
+  background-image: url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=2000&q=90");
+}
+
+.s8 {
+  background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90");
+}
+
+/* ==============================
+   HEADER AND PROGRESS
+============================== */
+
+.topbar {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  padding: 17px 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  pointer-events: none;
+}
+
+.logo {
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.page-count {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #ddd;
+}
+
+.progress {
+  position: absolute;
+  top: 52px;
+  left: 5%;
+  width: 90%;
+  height: 2px;
+  background: rgba(255,255,255,.2);
+  z-index: 40;
+}
+
+.progress-fill {
+  width: 12.5%;
+  height: 100%;
+  background: var(--red);
+  transition: width .6s;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navigation {
+  position: absolute;
+  z-index: 45;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.navbtn {
+  border: 1px solid rgba(255,255,255,.5);
+  color: white;
+  background: rgba(0,0,0,.65);
+
+  padding: 10px 22px;
+  border-radius: 30px;
+
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  backdrop-filter: blur(10px);
+  transition: .3s;
+}
+
+.navbtn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+/* ==============================
+   CONTENT AND TEXT
+============================== */
+
+.content {
+  width: min(900px, 100%);
+  flex-shrink: 0;
+  text-align: center;
+
+  transform: scale(var(--fit-scale, 1));
+  transform-origin: center center;
+
+  animation: contentReveal .8s ease both;
+}
+
+@keyframes contentReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #ff6378;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 85px);
+}
+
+h2 {
+  font-size: clamp(30px, 4.5vw, 56px);
+  margin-bottom: 12px;
+}
+
+.red {
+  color: var(--red);
+}
+
+.glow {
+  text-shadow:
+    0 0 15px rgba(237,38,61,.6),
+    0 0 45px rgba(237,38,61,.3);
+}
+
+.line {
+  width: 65px;
+  height: 2px;
+  background: var(--red);
+  margin: 14px auto;
+}
+
+.description {
+  max-width: 650px;
+  margin: 12px auto;
+  color: #d5d7df;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.message {
+  max-width: 720px;
+  margin: 13px auto;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 3vw, 31px);
+  line-height: 1.5;
+  color: #f2f2f5;
+}
+
+.pill {
+  display: inline-block;
+  margin-top: 13px;
+  border: 1px solid rgba(255,255,255,.45);
+  padding: 9px 19px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* ==============================
+   FRIENDSHIP PHOTOS
+============================== */
+
+.photo-grid {
+  width: min(800px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 15px auto 0;
+}
+
+.photo {
+  height: 125px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 10px;
+
+  background: #171a20;
+  box-shadow: 0 12px 35px rgba(0,0,0,.5);
+
+  transition: .4s;
+}
+
+.photo:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--red);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.photo-grid.two {
+  max-width: 570px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.photo-grid.two .photo {
+  height: 145px;
+}
+
+.photo-label {
+  margin-top: 12px;
+  color: #c7cbd3;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* ==============================
+   PORSCHE POSTER IMAGES
+============================== */
+
+.car-poster {
+  width: min(260px, 70vw);
+  max-height: 29vh;
+  object-fit: contain;
+
+  display: block;
+  margin: 12px auto 0;
+
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 7px;
+
+  box-shadow:
+    0 15px 50px rgba(0,0,0,.7),
+    0 0 25px rgba(255,255,255,.08);
+
+  transition: transform .5s, box-shadow .5s;
+}
+
+.car-poster:hover {
+  transform: scale(1.025);
+  box-shadow: 0 15px 55px rgba(229,41,64,.3);
+}
+
+.car-caption {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #e0e0e0;
+}
+
+/* ==============================
+   APPRECIATION CARDS
+============================== */
+
+.memory-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+
+  max-width: 700px;
+  margin: 14px auto;
+
+  text-align: left;
+}
+
+.memory {
+  padding: 11px;
+
+  background: rgba(0,0,0,.58);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;
+
+  backdrop-filter: blur(10px);
+  line-height: 1.5;
+  font-size: 12px;
+
+  transition: .3s;
+}
+
+.memory:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.memory span {
+  display: block;
+  color: var(--red);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+/* ==============================
+   FLOATING PARTICLES
+============================== */
+
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px white;
+  pointer-events: none;
+  z-index: 1;
+
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: .8;
+  }
+
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* ==============================
+   FLASH TRANSITION
+============================== */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.flash.play {
+  animation: flashEffect .65s ease;
+}
+
+@keyframes flashEffect {
+  0%,100% { opacity: 0; }
+  20% { opacity: .65; }
+  40% { opacity: 0; }
+  60% { opacity: .25; }
+}
+
+/* ==============================
+   FINAL FIREWORKS
+============================== */
+
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+
+  background: white;
+  box-shadow:
+    0 0 12px white,
+    0 0 25px #ff4058;
+
+  animation: burst 1.6s ease-out infinite;
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(15);
+    opacity: 0;
+  }
+}
+
+/* ==============================
+   MOBILE SCREEN FIT
+============================== */
+
+@media(max-width: 650px) {
+
+  .screen {
+    padding: 68px 14px 65px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: clamp(35px, 10vw, 65px);
+  }
+
+  h2 {
+    font-size: clamp(27px, 7vw, 43px);
+    margin-bottom: 8px;
+  }
+
+  .description {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 9px auto;
+  }
+
+  .message {
+    font-size: clamp(17px, 5vw, 24px);
+    line-height: 1.4;
+    margin: 10px auto;
+  }
+
+  .line {
+    margin: 10px auto;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .photo {
+    height: 105px;
+  }
+
+  .photo-grid.two .photo {
+    height: 125px;
+  }
+
+  .photo-label {
+    font-size: 9px;
+  }
+
+  .car-poster {
+    width: min(205px, 60vw);
+    max-height: 25vh;
+    margin-top: 9px;
+  }
+
+  .car-caption {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .memory-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin: 10px auto;
+  }
+
+  .memory {
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  .memory span {
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
+
+  .pill {
+    padding: 8px 14px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+  }
+
+  .logo {
+    letter-spacing: 3px;
+    font-size: 10px;
+  }
+
+  .navbtn {
+    padding: 9px 17px;
+    font-size: 10px;
+  }
+
+  .navigation {
+    gap: 10px;
+  }
+}
+
+/* EXTRA SHORT LAPTOP SCREENS */
+
+@media(max-height: 700px) {
+
+  .screen {
+    padding-top: 68px;
+    padding-bottom: 65px;
+  }
+
+  .eyebrow {
+    margin-bottom: 9px;
+  }
+
+  .line {
+    margin: 10px auto;
+  }
+
+  .description {
+    margin: 8px auto;
+  }
+
+  .message {
+    margin: 9px auto;
+    line-height: 1.4;
+  }
+
+  .photo {
+    height: 105px;
+  }
+
+  .photo-grid.two .photo {
+    height: 120px;
+  }
+
+  .car-poster {
+    max-height: 24vh;
+    width: min(220px, 55vw);
+    margin-top: 8px;
+  }
+
+  .memory-list {
+    margin: 9px auto;
+  }
+
+  .pill {
+    margin-top: 9px;
+  }
+}
+
+/* VERY SHORT SCREENS */
+
+@media(max-height: 560px) {
+
+  .screen {
+    padding-top: 62px;
+    padding-bottom: 58px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 55px);
+  }
+
+  h2 {
+    font-size: clamp(24px, 4vw, 38px);
+  }
+
+  .description {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .message {
+    font-size: 18px;
+  }
+
+  .photo {
+    height: 80px;
+  }
+
+  .photo-grid.two .photo {
+    height: 90px;
+  }
+
+  .car-poster {
+    max-height: 19vh;
+    width: min(170px, 45vw);
+  }
+
+  .memory {
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  .navigation {
+    bottom: 7px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="website">
+
+  <!-- HEADER -->
+
+  <header class="topbar">
+    <div class="logo">A SPECIAL DAY</div>
+    <div class="page-count" id="pageCount">01 / 08</div>
+  </header>
+
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- SCREEN 1: OPENING -->
+
+  <section class="screen s1 active">
+    <div class="content">
+
+      <div class="eyebrow">
+        A little surprise for someone special
+      </div>
+
+      <h1 class="glow">
+        This day is<br>
+        <span class="red">all about you.</span>
+      </h1>
+
+      <div class="line"></div>
+
+      <p class="description">
+        Some people make life brighter just by being in it.
+        Today, I made something special for one of those people.
+      </p>
+
+      <div class="pill">A BIRTHDAY SURPRISE</div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 2: BIRTHDAY + PORSCHE 1 -->
+
+  <section class="screen s2">
+    <div class="content">
+
+      <div class="eyebrow">
+        The day we celebrate you
+      </div>
+
+      <h1 class="glow">
+        HAPPY<br>
+        <span class="red">BIRTHDAY!</span>
+      </h1>
+
+      <p class="description">
+        May your life be filled with happiness, beautiful surprises,
+        unforgettable memories and everything your heart wishes for.
+      </p>
+
+      <img
+        class="car-poster"
+        src="cars1.png"
+        alt="Black Porsche 911 Turbo S poster"
+      >
+
+      <div class="car-caption">
+        PORSCHE 911 TURBO S
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 3: FRIENDSHIP + 2 PHOTOS -->
+
+  <section class="screen s3">
+    <div class="content">
+
+      <div class="eyebrow">
+        Something more valuable than words
+      </div>
+
+      <h2>
+        Our <span class="red">Friendship.</span>
+      </h2>
+
+      <div class="line"></div>
+
+      <p class="message">
+        I don't know how to explain how important
+        this friendship is to me.
+      </p>
+
+      <p class="description">
+        Having you in my life is something I will always be grateful for.
+        You're not just someone I know. You're someone whose presence
+        has made a difference in my life.
+      </p>
+
+      <div class="photo-grid two">
+
+        <div class="photo">
+          <img src="1.jpeg" alt="Friendship memory 1">
+        </div>
+
+        <div class="photo">
+          <img src="2.jpeg" alt="Friendship memory 2">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 4: THREE FRIENDSHIP PHOTOS -->
+
+  <section class="screen s4">
+    <div class="content">
+
+      <div class="eyebrow">
+        Little pieces of happiness
+      </div>
+
+      <h2>
+        Our <span class="red">Memories.</span>
+      </h2>
+
+      <p class="description">
+        Every picture holds a moment.
+        Every moment holds a memory.
+        And every memory reminds me how special this friendship is.
+      </p>
+
+      <div class="photo-grid">
+
+        <div class="photo">
+          <img src="3.jpeg" alt="Friendship memory 3">
+        </div>
+
+        <div class="photo">
+          <img src="4.jpeg" alt="Friendship memory 4">
+        </div>
+
+        <div class="photo">
+          <img src="5.jpeg" alt="Friendship memory 5">
+        </div>
+
+      </div>
+
+      <div class="photo-label">
+        OUR LITTLE COLLECTION OF MEMORIES
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 5: APPRECIATION + PORSCHE 2 -->
+
+  <section class="screen s5">
+    <div class="content">
+
+      <div class="eyebrow">
+        Things I appreciate about you
+      </div>
+
+      <h2>
+        You're <span class="red">special.</span>
+      </h2>
+
+      <div class="memory-list">
+
+        <div class="memory">
+          <span>01</span>
+          Your kindness, even in the smallest things.
+        </div>
+
+        <div class="memory">
+          <span>02</span>
+          The way you make ordinary moments memorable.
+        </div>
+
+        <div class="memory">
+          <span>03</span>
+          Your strength and the way you keep going.
+        </div>
+
+        <div class="memory">
+          <span>04</span>
+          The fact that I can call you my friend.
+        </div>
+
+      </div>
+
+      <p class="description">
+        There are so many things I could list,
+        but some things are better felt than explained.
+      </p>
+
+      <img
+        class="car-poster"
+        src="cars2.png"
+        alt="Blue Porsche Taycan poster"
+      >
+
+      <div class="car-caption">
+        PORSCHE TAYCAN
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 6: THANK YOU + 2 PHOTOS -->
+
+  <section class="screen s6">
+    <div class="content">
+
+      <div class="eyebrow">
+        Something I really want you to know
+      </div>
+
+      <h2>
+        Thank <span class="red">You.</span>
+      </h2>
+
+      <div class="line"></div>
+
+      <p class="message">
+        Thank you for being there during the difficult days.
+        Thank you for listening, understanding and supporting me
+        when I needed it.
+      </p>
+
+      <p class="description">
+        I'll never forget the moments when your friendship made
+        things a little easier. It means more to me than I can express.
+      </p>
+
+      <div class="photo-grid two">
+
+        <div class="photo">
+          <img src="6.jpeg" alt="Friendship memory 6">
+        </div>
+
+        <div class="photo">
+          <img src="7.jpeg" alt="Friendship memory 7">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 7: PROMISE + PORSCHE 3 -->
+
+  <section class="screen s7">
+    <div class="content">
+
+      <div class="eyebrow">
+        One thing I hope for
+      </div>
+
+      <h2>
+        Let's keep this <span class="red">forever.</span>
+      </h2>
+
+      <div class="line"></div>
+
+      <p class="message">
+        Life will change. Days will pass.
+        We may get busy with our own journeys.
+        But I genuinely hope we never become strangers.
+      </p>
+
+      <p class="description">
+        I hope we keep laughing, sharing stories,
+        making memories and being there for each other.
+      </p>
+
+      <img
+        class="car-poster"
+        src="cars3.png"
+        alt="Yellow Porsche Cayman poster"
+      >
+
+      <div class="car-caption">
+        PORSCHE 718 CAYMAN GT4 RS
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCREEN 8: FINAL WISH + PHOTO -->
+
+  <section class="screen s8">
+    <div class="content">
+
+      <div class="eyebrow">
+        And finally...
+      </div>
+
+      <h1 class="glow">
+        HAPPY<br>
+        <span class="red">BIRTHDAY!</span>
+      </h1>
+
+      <div class="line"></div>
+
+      <p class="message">
+        I wish you endless happiness, success, peace
+        and beautiful moments.
+        Keep smiling, keep shining and never stop being yourself.
+      </p>
+
+      <div class="photo-grid two">
+
+        <div class="photo">
+          <img src="8.jpeg" alt="Our final friendship memory">
+        </div>
+
+      </div>
+
+      <h2 style="font-size:clamp(23px,4vw,38px);margin-top:14px">
+        With lots of <span class="red">love & friendship.</span>
+      </h2>
+
+      <div class="pill">
+        YOU'LL ALWAYS BE SPECIAL
+      </div>
+
+      <div id="fireworks"></div>
+
+    </div>
+  </section>
+
+  <!-- NAVIGATION -->
+
+  <div class="navigation">
+
+    <button
+      class="navbtn"
+      id="backBtn"
+      onclick="changeScreen(-1)"
+    >
+      ← BACK
+    </button>
+
+    <button
+      class="navbtn"
+      id="nextBtn"
+      onclick="changeScreen(1)"
+    >
+      NEXT →
+    </button>
+
+  </div>
+
+  <div class="flash" id="flash"></div>
+
+</div>
+
+<script>
+
+/* ==============================
+   SCREEN ELEMENTS
+============================== */
+
+const screens = [...document.querySelectorAll(".screen")];
+
+const pageCount = document.getElementById("pageCount");
+const progressFill = document.getElementById("progressFill");
+
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+const flash = document.getElementById("flash");
+
+let current = 0;
+
+/* ==============================
+   AUTOMATIC SCREEN FIT
+============================== */
+
+function fitScreen(screen) {
+
+  if (!screen) return;
+
+  const content = screen.querySelector(".content");
+
+  if (!content) return;
+
+  // Reset scale before measuring the natural content size.
+  content.style.setProperty("--fit-scale", "1");
+
+  requestAnimationFrame(() => {
+
+    const availableHeight = screen.clientHeight - 145;
+    const availableWidth = screen.clientWidth - 40;
+
+    const contentHeight = content.offsetHeight;
+    const contentWidth = content.offsetWidth;
+
+    if (!contentHeight || !contentWidth) return;
+
+    const heightScale = availableHeight / contentHeight;
+    const widthScale = availableWidth / contentWidth;
+
+    const scale = Math.min(
+      1,
+      heightScale,
+      widthScale
+    );
+
+    content.style.setProperty(
+      "--fit-scale",
+      Math.max(0.40, scale).toFixed(3)
+    );
+
+  });
+}
+
+function fitAllScreens() {
+  fitScreen(screens[current]);
+}
+
+/* ==============================
+   SCREEN NAVIGATION
+============================== */
+
+function changeScreen(direction) {
+
+  const next = current + direction;
+
+  if (next < 0 || next >= screens.length) {
+    return;
+  }
+
+  flash.classList.remove("play");
+
+  void flash.offsetWidth;
+
+  flash.classList.add("play");
+
+  screens[current].classList.remove("active");
+
+  current = next;
+
+  screens[current].classList.add("active");
+
+  pageCount.textContent =
+    String(current + 1).padStart(2, "0") + " / 08";
+
+  progressFill.style.width =
+    ((current + 1) / screens.length * 100) + "%";
+
+  backBtn.style.opacity =
+    current === 0 ? ".35" : "1";
+
+  nextBtn.textContent =
+    current === screens.length - 1
+      ? "FINISH ✓"
+      : "NEXT →";
+
+  requestAnimationFrame(() => {
+    fitScreen(screens[current]);
+  });
+
+  if (current === screens.length - 1) {
+    createFireworks();
+  }
+
+}
+
+/* ==============================
+   KEYBOARD NAVIGATION
+============================== */
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "ArrowRight") {
+    changeScreen(1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    changeScreen(-1);
+  }
+
+});
+
+/* ==============================
+   FLOATING PARTICLES
+============================== */
+
+function createParticles() {
+
+  for (let i = 0; i < 35; i++) {
+
+    const spark = document.createElement("div");
+
+    spark.className = "spark";
+
+    spark.style.left =
+      Math.random() * 100 + "%";
+
+    spark.style.bottom = "-10px";
+
+    spark.style.animationDuration =
+      (5 + Math.random() * 9) + "s";
+
+    spark.style.animationDelay =
+      (Math.random() * 8) + "s";
+
+    document.getElementById("website")
+      .appendChild(spark);
+
+  }
+
+}
+
+/* ==============================
+   FIREWORKS
+============================== */
+
+function createFireworks() {
+
+  const area = document.getElementById("fireworks");
+
+  if (area.dataset.created) return;
+
+  area.dataset.created = "yes";
+
+  for (let i = 0; i < 16; i++) {
+
+    const firework = document.createElement("div");
+
+    firework.className = "firework";
+
+    firework.style.left =
+      (10 + Math.random() * 80) + "%";
+
+    firework.style.top =
+      (10 + Math.random() * 80) + "%";
+
+    firework.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    area.appendChild(firework);
+
+  }
+
+}
+
+/* ==============================
+   IMAGE LOADING AND RESIZING
+============================== */
+
+document.querySelectorAll(".screen img").forEach(img => {
+
+  img.addEventListener("load", fitAllScreens);
+
+  img.addEventListener("error", () => {
+    console.warn("Image could not load:", img.src);
+  });
+
+});
+
+/* Refit when the browser size changes */
+
+window.addEventListener("resize", fitAllScreens);
+
+window.addEventListener("orientationchange", () => {
+  setTimeout(fitAllScreens, 200);
+});
+
+/* ==============================
+   START WEBSITE
+============================== */
+
+backBtn.style.opacity = ".35";
+
+createParticles();
+
+fitAllScreens();
+
+window.addEventListener("load", fitAllScreens);
+
+</script>
+
+</body>
+</html>
